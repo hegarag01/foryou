@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For You 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff4d8d,#7c3aed);
+      position:relative;
+    }
+
+    /* LOVE */
+
+    .love{
+      position:absolute;
+      color:white;
+      opacity:.7;
+      pointer-events:none;
+      animation:fall linear infinite;
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(-10vh);
+      }
+
+      100%{
+        transform:translateY(110vh);
+      }
+    }
+
+    /* CARD */
+
+    .card{
+      width:90%;
+      max-width:420px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:30px;
+      padding:35px;
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 40px rgba(0,0,0,.25);
+      position:relative;
+      z-index:10;
+    }
+
+    /* FOTO */
+
+    .photo{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:auto;
+      border:4px solid white;
+      margin-bottom:20px;
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    h1{
+      font-size:30px;
+      margin-bottom:10px;
+    }
+
+    p{
+      font-size:15px;
+      line-height:1.8;
+      color:#f8fafc;
+      margin-bottom:35px;
+    }
+
+    /* BUTTON */
+
+    .btn-wrap{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+    }
+
+    button{
+      border:none;
+      padding:14px 30px;
+      border-radius:16px;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .yes{
+      background:white;
+      color:#ff4d8d;
+    }
+
+    .yes:hover{
+      transform:scale(1.06);
+    }
+
+    .no{
+      background:rgba(255,255,255,.18);
+      color:white;
+    }
+
+    /* POPUP */
+
+    .popup{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.45);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:.3s;
+      z-index:100;
+    }
+
+    .popup.active{
+      visibility:visible;
+      opacity:1;
+    }
+
+    .popup-box{
+      background:white;
+      width:90%;
+      max-width:340px;
+      border-radius:25px;
+      padding:35px;
+      text-align:center;
+      animation:pop .4s ease;
+    }
+
+    @keyframes pop{
+      from{
+        transform:scale(.7);
+        opacity:0;
+      }
+
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    .popup-box h2{
+      color:#ff4d8d;
+      margin-bottom:10px;
+    }
+
+    .popup-box p{
+      color:#334155;
+      margin-bottom:20px;
+    }
+
+    .close-btn{
+      background:linear-gradient(135deg,#ff4d8d,#7c3aed);
+      color:white;
+      width:100%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- CARD -->
+
+  <div class="card">
+
+    <!-- GANTI FOTO -->
+    <div class="photo">
+      <img src="zahra.jpg">
+    </div>
+
+    <!-- GANTI NAMA -->
+    <h1>Hai, Zahra 💖</h1>
+
+    <!-- GANTI PESAN -->
+    <p>
+      Aku sebenarnya udah nyaman sama kamu dan kita juga udah saling percaya satu sama lain.
+      Setiap ngobrol sama kamu rasanya selalu bikin hari jadi lebih baik.
+      <br><br>
+      Jadi...
+      kamu mau nggak jadi pacarku? 🫶
+    </p>
+
+    <!-- BUTTON -->
+    <div class="btn-wrap">
+
+      <button class="yes" id="yesBtn" onclick="terima()">
+        Mau 💕
+      </button>
+
+      <button class="no" id="noBtn">
+        Gamau 😭
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- POPUP -->
+
+  <div class="popup" id="popup">
+
+    <div class="popup-box">
+
+      <h2>YEEAAYYY 💖</h2>
+
+      <p>
+        Sekarang kita pacaraaaann 🫶✨
+      </p>
+
+      <button class="close-btn" onclick="tutupPopup()">
+        Tutup
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    let yesScale = 1;
+    let noScale = 1;
+
+    noBtn.addEventListener("mouseenter", () => {
+
+      // tombol mau membesar
+      yesScale += 0.1;
+
+      yesBtn.style.transform =
+        `scale(${yesScale})`;
+
+      // tombol gamau mengecil
+      noScale -= 0.08;
+
+      if(noScale <= 0.25){
+        noScale = 0.25;
+      }
+
+      noBtn.style.transform =
+        `scale(${noScale})`;
+
+    });
+
+    // mobile support
+    noBtn.addEventListener("click", () => {
+
+      yesScale += 0.1;
+
+      yesBtn.style.transform =
+        `scale(${yesScale})`;
+
+      noScale -= 0.08;
+
+      if(noScale <= 0.25){
+        noScale = 0.25;
+      }
+
+      noBtn.style.transform =
+        `scale(${noScale})`;
+
+    });
+
+    function terima(){
+
+      document
+        .getElementById("popup")
+        .classList.add("active");
+
+    }
+
+    function tutupPopup(){
+
+      document
+        .getElementById("popup")
+        .classList.remove("active");
+
+    }
+
+    // LOVE EFFECT
+
+    function createLove(){
+
+      const love =
+        document.createElement("div");
+
+      love.classList.add("love");
+
+      love.innerHTML = "💖";
+
+      love.style.left =
+        Math.random() * 100 + "vw";
+
+      love.style.animationDuration =
+        (Math.random() * 3 + 2) + "s";
+
+      love.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+      document.body.appendChild(love);
+
+      setTimeout(()=>{
+        love.remove();
+      },5000);
+
+    }
+
+    setInterval(createLove,300);
+
+  </script>
+
+</body>
+</html>
